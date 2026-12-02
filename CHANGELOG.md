@@ -2,14 +2,6 @@
 
 All notable changes follow Keep a Changelog and Semantic Versioning.
 
-## Unreleased
-
-### Changed
-
-- List every key and event kind explicitly in the editor switches, and give
-  the default theme an explicit entry for every role, for the Golib lint
-  floor. Key handling and theme output are unchanged.
-
 ## 1.1.4 - 2026-10-22
 
 ### Changed
@@ -21,6 +13,10 @@ All notable changes follow Keep a Changelog and Semantic Versioning.
 ## [Unreleased]
 
 ### Changed
+
+- List every key and event kind explicitly in the editor switches, and give
+  the default theme an explicit entry for every role, for the Golib lint
+  floor. Key handling and theme output are unchanged.
 
 - Clarify prompt, terminal, secret, copying and callback-lifetime contracts
   without changing execution behavior.
