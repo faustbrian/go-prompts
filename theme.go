@@ -55,6 +55,7 @@ type Theme struct {
 func DefaultTheme() Theme {
 	return Theme{
 		styles: map[Role]Style{
+			RoleValue:    {},
 			RoleLabel:    {Bold: true},
 			RoleHint:     {Dim: true},
 			RoleHelp:     {Dim: true},
@@ -67,6 +68,8 @@ func DefaultTheme() Theme {
 			RoleProgress: {Foreground: ANSI(4)},
 		},
 		markers: map[Role]string{
+			RoleLabel:    "",
+			RoleValue:    "",
 			RoleHint:     "hint: ",
 			RoleHelp:     "help: ",
 			RoleError:    "error: ",

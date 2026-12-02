@@ -194,6 +194,9 @@ func runInteractive[T any](
 				if navigation != nil {
 					submit = true
 				}
+			case KeyRune, KeyShiftTab, KeyBackspace, KeyDelete, KeyLeft, KeyRight, KeyUp, KeyDown, KeyHome, KeyEnd,
+				KeyWordLeft, KeyWordRight, KeyPageUp, KeyPageDown, KeyIgnored:
+				fallthrough
 			default:
 				if err := editor.applyKey(event); err != nil {
 					return result, streamFailure(
@@ -517,6 +520,8 @@ func (editor *lineEditor) applyKey(event InputEvent) error {
 		editor.wordRight()
 	case KeyTab, KeyShiftTab, KeyUp, KeyDown, KeyPageUp, KeyPageDown, KeyIgnored:
 		return nil
+	case KeyEnter, KeyEscape, KeyCtrlC, KeyCtrlD, KeyNewline:
+		fallthrough
 	default:
 		return ErrReader
 	}

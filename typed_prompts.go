@@ -545,12 +545,12 @@ func NewConfirm(config ConfirmConfig) (Prompt[bool], error) {
 	accept := append([]string(nil), config.Accept...)
 	reject := append([]string(nil), config.Reject...)
 	// The case form avoids a pathological condition-negation mutation timeout.
-	switch len(accept) { //nolint:gocritic
+	switch len(accept) { //nolint:gocritic // the case form avoids a pathological condition-negation mutation timeout
 	case 0:
 		accept = []string{"y", "yes", "true", "1"}
 	}
 	// The case form avoids a pathological condition-negation mutation timeout.
-	switch len(reject) { //nolint:gocritic
+	switch len(reject) { //nolint:gocritic // the case form avoids a pathological condition-negation mutation timeout
 	case 0:
 		reject = []string{"n", "no", "false", "0"}
 	}

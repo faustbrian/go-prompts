@@ -168,7 +168,10 @@ func TestDecoderRejectsUnsafeAndIncompleteInput(t *testing.T) {
 		)
 	}
 
-	decoder, _ := prompts.NewDecoder(prompts.DecoderConfig{})
+	decoder, err := prompts.NewDecoder(prompts.DecoderConfig{})
+	if err != nil {
+		t.Fatal(err)
+	}
 	if events, err := decoder.Feed([]byte{0x1b}); err != nil || len(events) != 0 {
 		t.Fatalf("escape Feed() = %#v, %v", events, err)
 	}

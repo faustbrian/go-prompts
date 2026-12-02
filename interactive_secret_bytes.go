@@ -225,12 +225,15 @@ func handleSecretByteEvent(
 			return secretEOF, nil
 		case KeyEnter:
 			return secretSubmit, nil
+		case KeyRune, KeyTab, KeyShiftTab, KeyBackspace, KeyDelete, KeyLeft, KeyRight, KeyUp, KeyDown, KeyHome,
+			KeyEnd, KeyWordLeft, KeyWordRight, KeyPageUp, KeyPageDown, KeyIgnored, KeyNewline:
+			fallthrough
 		default:
 			return secretContinue, editor.applyKey(translated)
 		}
-	default:
-		return secretContinue, ErrReader
+	case EventCapabilities:
 	}
+	return secretContinue, ErrReader
 }
 
 type byteLineEditor struct {
@@ -308,6 +311,8 @@ func (editor *byteLineEditor) applyKey(event InputEvent) error {
 		editor.wordRight()
 	case KeyTab, KeyShiftTab, KeyUp, KeyDown, KeyPageUp, KeyPageDown, KeyIgnored:
 		return nil
+	case KeyEnter, KeyEscape, KeyCtrlC, KeyCtrlD, KeyNewline:
+		fallthrough
 	default:
 		return ErrReader
 	}

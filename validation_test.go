@@ -167,8 +167,11 @@ func TestValidationFailureIsStableSafeAndFieldAddressable(t *testing.T) {
 		t.Fatalf("issue = %q %q", issue.Code(), issue.Message())
 	}
 	fields := issue.Fields()
+	if len(fields) == 0 {
+		t.Fatal("Fields() returned no fields")
+	}
 	fields[0] = "mutated"
-	if issue.Fields()[0] != "name" {
+	if fresh := issue.Fields(); len(fresh) == 0 || fresh[0] != "name" {
 		t.Fatal("ValidationIssue.Fields exposed mutable internal state")
 	}
 }
@@ -250,7 +253,7 @@ func TestValidationIssueZeroAndDefensiveBehavior(t *testing.T) {
 	issue := prompts.NewValidationIssue("bad\r", "message\x7f", "field\n")
 	if issue.Code() != "bad�" ||
 		issue.Message() != "message�" ||
-		issue.Fields()[0] != "field�" {
+		len(issue.Fields()) == 0 || issue.Fields()[0] != "field�" {
 		t.Fatalf(
 			"issue content was not neutralized: %q %q %#v",
 			issue.Code(),
