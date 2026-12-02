@@ -5,7 +5,9 @@ import "testing"
 func TestThemeResolutionAndANSIExactBoundaries(t *testing.T) {
 	t.Parallel()
 
-	partial := Theme{styles: map[Role]Style{RoleValue: {Bold: true}}}
+	partialStyles := make(map[Role]Style, 1)
+	partialStyles[RoleValue] = Style{Bold: true}
+	partial := Theme{styles: partialStyles}
 	if resolved := partial.resolved(); !resolved.Style(RoleValue).Bold || resolved.markers != nil {
 		t.Fatalf("partial resolved theme = %#v", resolved)
 	}

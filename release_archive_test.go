@@ -64,7 +64,7 @@ exec "$RELEASE_REAL_GO" "$@"
 				"GIT_COMMITTER_NAME=Release Fixture", "GIT_COMMITTER_EMAIL=fixture@example.com",
 				"PATH="+bin+string(os.PathListSeparator)+os.Getenv("PATH"), "RELEASE_REAL_GO="+goBinary)
 			git := func(args ...string) string {
-				cmd := exec.Command("git", args...)
+				cmd := exec.CommandContext(t.Context(), "git", args...)
 				cmd.Dir, cmd.Env = repository, env
 				out, err := cmd.CombinedOutput()
 				if err != nil {
@@ -98,7 +98,7 @@ exec "$RELEASE_REAL_GO" "$@"
 				if reference != "" {
 					args = append(args, reference)
 				}
-				cmd := exec.Command("sh", args...)
+				cmd := exec.CommandContext(t.Context(), "sh", args...)
 				cmd.Dir, cmd.Env = module, env
 				out, err := cmd.CombinedOutput()
 				if (err != nil) != wantFailure {

@@ -34,17 +34,18 @@ func TestKeyMapRebindingRemovesEveryPreviousMeaning(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	tests := map[Key]Key{
-		KeyTab:     KeyEscape,
-		KeyEscape:  KeyIgnored,
-		KeyCtrlC:   KeyIgnored,
-		KeyEnd:     KeyEnter,
-		KeyEnter:   KeyIgnored,
-		KeyHome:    KeyNewline,
-		KeyNewline: KeyIgnored,
-		KeyDown:    KeyDown,
+	tests := []struct{ input, want Key }{
+		{KeyTab, KeyEscape},
+		{KeyEscape, KeyIgnored},
+		{KeyCtrlC, KeyIgnored},
+		{KeyEnd, KeyEnter},
+		{KeyEnter, KeyIgnored},
+		{KeyHome, KeyNewline},
+		{KeyNewline, KeyIgnored},
+		{KeyDown, KeyDown},
 	}
-	for input, want := range tests {
+	for _, test := range tests {
+		input, want := test.input, test.want
 		if got := keyMap.translate(KeyEvent(input)).Key; got != want {
 			t.Fatalf("translate(%d) = %d, want %d", input, got, want)
 		}
@@ -64,5 +65,16 @@ func TestKeyMapRejectsAndIgnoresTheExactKeyCountBoundary(t *testing.T) {
 	}
 	if _, err := NewKeyMap(KeyBinding{Input: boundary, Meaning: KeyEnter}); !errors.Is(err, ErrInvalidDefinition) {
 		t.Fatalf("NewKeyMap(keyCount) error = %v", err)
+	}
+}
+
+func TestLineEditorRejectsSubmitAndCancelKeys(t *testing.T) {
+	t.Parallel()
+
+	for _, key := range []Key{KeyEnter, KeyEscape, KeyCtrlC, KeyCtrlD, KeyNewline} {
+		editor := &lineEditor{}
+		if err := editor.applyKey(KeyEvent(key)); !errors.Is(err, ErrReader) {
+			t.Fatalf("applyKey(%d) error = %v, want ErrReader", key, err)
+		}
 	}
 }

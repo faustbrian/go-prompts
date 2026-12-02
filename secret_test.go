@@ -198,6 +198,9 @@ func TestSecretBytesCopiesRedactsAndDestroysMemory(t *testing.T) {
 		t.Fatalf("Reveal() = %q", got)
 	}
 	revealed := secret.Reveal()
+	if len(revealed) == 0 {
+		t.Fatal("Reveal() returned no bytes")
+	}
 	revealed[0] = 'X'
 	if got := string(secret.Reveal()); got != secretCanary {
 		t.Fatal("Reveal() exposed internal bytes")

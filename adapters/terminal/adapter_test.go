@@ -180,7 +180,10 @@ func TestAdapterCancellationAndReadFailures(t *testing.T) {
 	}
 
 	closedReader, closedWriter, _ := os.Pipe()
-	closedAdapter, _ := terminal.New(closedReader, closedWriter, terminal.Config{})
+	closedAdapter, err := terminal.New(closedReader, closedWriter, terminal.Config{})
+	if err != nil {
+		t.Fatal(err)
+	}
 	_ = closedReader.Close()
 	defer closedWriter.Close()
 	if _, err := closedAdapter.Next(testContext(t)); !errors.Is(err, prompts.ErrTerminalDetached) {
@@ -192,7 +195,10 @@ func TestAdapterCancellationAndReadFailures(t *testing.T) {
 		t.Fatalf("CreateTemp() error = %v", err)
 	}
 	defer file.Close()
-	fileAdapter, _ := terminal.New(file, file, terminal.Config{})
+	fileAdapter, err := terminal.New(file, file, terminal.Config{})
+	if err != nil {
+		t.Fatal(err)
+	}
 	if _, err := fileAdapter.Next(testContext(t)); !errors.Is(err, prompts.ErrAdapter) {
 		t.Fatalf("deadline failure = %v", err)
 	}
