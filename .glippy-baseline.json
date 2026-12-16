@@ -1,0 +1,19 @@
+{
+  "schema_version": 2,
+  "entries": [
+    {
+      "rule_id": "nil-flow",
+      "path": "dynamic_options_test.go",
+      "message_key": "nil-field-access",
+      "source_fingerprint": "1d6d06936f4415a66c6385ced92a88510a2873d2c8e503d4644f48f21e23622a",
+      "count": 3
+    },
+    {
+      "rule_id": "redundant-bool-comparison",
+      "path": "terminal/terminal_test.go",
+      "message_key": "omit-comparison",
+      "source_fingerprint": "08442d5d56d1c7767ef0cf99ecd10f07a94fe4f25189365be8e7f9af8af5f950",
+      "count": 1
+    }
+  ]
+}
