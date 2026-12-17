@@ -131,7 +131,7 @@ minimum-import binary sizes are in
 
 ## API, dependency, and supply-chain evidence
 
-`GOWORK=off make api` enforces `verification/api/api-v0.txt`. Architecture tests
+CI's apidiff comparison guards the exported API. Architecture tests
 reject ambient OS access, upstream prompt-engine types, initialization side
 effects, production panic, and unowned core goroutines. `go.mod` keeps the core
 independent of Huh and Bubble Tea; comparisons live in a nested module.
