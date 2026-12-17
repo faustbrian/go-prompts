@@ -31,6 +31,6 @@ No application must import Huh, Bubble Tea, Bubbles, Survey, or PromptUI types.
 The core does not accept a command tree, parse argv, exit a process, or own a
 business operation.
 
-`verification/api/api-v0.txt` is the reviewed exported-module baseline. `golib api check`
-requires the current public surface to match it exactly, so additions and
-breaking changes both require an explicit baseline update before release.
+CI compares the exported API with each pull request's base using apidiff and
+fails on incompatible changes; a planned breaking change needs a `type!:`
+pull request title and the stable-major compatibility policy.

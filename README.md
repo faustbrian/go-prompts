@@ -125,23 +125,13 @@ Direct root tests run with
 `GOWORK=off` so the module is verified independently of sibling checkouts.
 
 ```sh
-make check
-make ci
-make check-full
+scripts/check.sh
 ```
 
-Ordinary checks use the published tool pinned in `.golib.yaml`, including
-deterministic secret/terminal cleanup and a targeted progress/task race.
-Base-free checks run fuzz seeds; changed-source CI selects active smoke.
-`check-full` retains packaging reproducibility, accessibility-tool checks,
-all full fuzz budgets and benchmarks. See
-[contributor verification](CONTRIBUTING.md#verification) for isolated tests,
-tool installation, disposable-cache sessions and explicit release rehearsal.
+`scripts/check.sh` runs the same checks as CI. See
+[contributor verification](CONTRIBUTING.md#verification) for isolated tests and
+disposable-cache sessions.
 
-## Ecosystem
-
-For ecosystem-wide selection and ownership guidance, see the versioned
-[Golib ecosystem index](https://github.com/faustbrian/go-library-tools/blob/v1.5.5/docs/ecosystem/README.md)
-and its [Tooling family](https://github.com/faustbrian/go-library-tools/blob/v1.5.5/docs/ecosystem/design-language.md#package-families-and-selection).
+## License
 
 Licensed under Apache-2.0.

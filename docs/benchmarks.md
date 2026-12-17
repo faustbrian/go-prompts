@@ -46,7 +46,7 @@ rendering, cancellation with terminal cleanup, and 1,000 coalesced progress
 updates. Portable allocation gates cover representative text editing,
 10,000-option static search, interactive 1,000-option search pagination, form
 transitions, progress rendering, cancellation cleanup, and first render. Timing
-results remain observational; allocation ceilings fail `make check`.
+results remain observational; allocation ceilings fail the tests.
 
 ## Comparative pseudo-terminal benchmark
 
